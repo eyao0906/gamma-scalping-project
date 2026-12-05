@@ -28,3 +28,13 @@ All P&L and costs in the unsuffixed summary columns are multiplied by the unroun
 ## Scope
 
 Only the lognormal diffusion model, short European calls, time-based delta hedging, and the specified published frequency grid are included. `paper/` and `presentation/` are reserved for later course-project phases.
+
+## Render Report
+
+With Quarto and LuaLaTeX installed, render the report from the repository root:
+
+```powershell
+quarto render paper/report.qmd --to pdf
+```
+
+The report uses the saved numerical results and figures; rendering does not run the simulation. Quarto writes `paper/report.pdf` and the retained `paper/report.tex` source.

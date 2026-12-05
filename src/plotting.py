@@ -22,7 +22,7 @@ def create_figures(
     colors = {"gross": "#356b8c", "cost": "#c17b2d", "net": "#39785b"}
     plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0), sharey=False, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.4), sharey=False, constrained_layout=True)
     for ax, (case, label) in zip(axes, cases):
         rows = summary[(summary.case == case) & (summary.n_paths == 20000) & (summary.frequency_role == "standard_grid")].sort_values("frequency")
         ax.plot(rows.frequency, rows.mean_gross_pnl, "o-", color=colors["gross"], label="Mean gross P&L")
@@ -39,24 +39,26 @@ def create_figures(
     fig.savefig(output_dir / "pnl_decomposition.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0), sharey=False, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.4), sharey=False)
     for ax, (case, label) in zip(axes, cases):
         curve = analytical[(analytical.case == case) & (analytical.frequency_role == "fine_curve")].sort_values("frequency")
         bench = benchmark_comparison[(benchmark_comparison.case == case) & (benchmark_comparison.metric == "vol")]
         standard = summary[(summary.case == case) & (summary.n_paths == 20000) & (summary.frequency_role == "standard_grid")].sort_values("frequency")
-        ax.plot(curve.frequency, curve.std_net_pnl, color="#39785b", label="Reconstructed analytical SD")
+        ax.plot(curve.frequency, curve.std_net_pnl, color="#39785b", label="Analytical approx. (random costs omitted)")
         ax.plot(standard.frequency, standard.std_net_pnl, "o-", color="#356b8c", label="Replicated MC net SD")
         ax.scatter(bench.frequency, bench.published_mc, marker="x", color="#c17b2d", label="Published MC SD", zorder=3)
         ax.set_xscale("log")
         ax.set_xlabel("Hedging frequency, N")
-        ax.set_ylabel("Terminal P&L standard deviation (cash-gamma-normalized units)")
+        ax.set_ylabel("Terminal P&L SD (normalized units)")
         ax.set_title(label)
         ax.grid(alpha=0.25)
-        ax.legend(frameon=False, fontsize=8)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=8, loc="lower center", ncol=3)
+    fig.subplots_adjust(left=0.14, right=0.98, bottom=0.27, top=0.88, wspace=0.42)
     fig.savefig(output_dir / "hedging_risk.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0), sharey=False, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.4), sharey=False, constrained_layout=True)
     for ax, (case, label) in zip(axes, cases):
         curve = analytical[(analytical.case == case) & (analytical.frequency_role == "fine_curve")].sort_values("frequency")
         bench = benchmark_comparison[(benchmark_comparison.case == case) & (benchmark_comparison.metric == "sharpe")]
