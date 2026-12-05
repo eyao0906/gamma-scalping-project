@@ -1,0 +1,342 @@
+{
+  "overall_status": "pass",
+  "checks": [
+    {
+      "check": "Black-Scholes values, maturity convention, and cash-gamma notionals",
+      "status": "pass",
+      "observed": {
+        "atm_call": 0.07965567455405798,
+        "atm_delta": 0.539827837277029,
+        "terminal_deltas_itm_otm_atm": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "trade_notionals": [
+          830.0071478866589,
+          1520.9922370814916
+        ]
+      },
+      "expected": {
+        "atm_call": 0.07965567455405798,
+        "atm_delta": 0.539827837277029,
+        "terminal_deltas": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "notionals_approximately": [
+          830,
+          1521
+        ]
+      },
+      "tolerance": "1e-12 for BS values; rounded notional checks"
+    },
+    {
+      "check": "Exact GBM terminal moments and positivity",
+      "status": "pass",
+      "observed": {
+        "sample_mean": 1.0000797794208884,
+        "sample_variance": 0.0408930491754024,
+        "positive_finite": true
+      },
+      "expected": {
+        "mean": 1.0,
+        "variance": 0.04081077419238821
+      },
+      "tolerance": {
+        "mean_abs_error": 0.004517232238461302,
+        "variance_abs_error": 0.0012905629009211928
+      }
+    },
+    {
+      "check": "Equation (5.1) incremental accounting, ITM/OTM settlement, and cost decomposition",
+      "status": "pass",
+      "observed": {
+        "equation_51_net_pnl": [
+          0.008676773145015203,
+          -0.0013344517577457337
+        ],
+        "terminal_form_net_pnl": [
+          0.008676773145015203,
+          -0.0013344517577457333
+        ],
+        "max_absolute_error": 4.336808689942018e-19,
+        "opening_costs": [
+          0.001079655674554058,
+          0.001079655674554058
+        ],
+        "rebalancing_costs": [
+          0.0010580267633881434,
+          0.0009216780894584757
+        ]
+      },
+      "expected": "incremental and terminal-form accounting agree",
+      "tolerance": "absolute error < 1e-12"
+    },
+    {
+      "check": "Common standard-grid paths and terminal prices",
+      "status": "pass",
+      "observed": {
+        "case_i_identical": true,
+        "case_ii_identical": true
+      },
+      "expected": "all eight standard frequencies share terminal prices per case",
+      "tolerance": "exact equality"
+    },
+    {
+      "check": "Hedge deltas use only prices observed before each interval",
+      "status": "pass",
+      "observed": {
+        "delta_input_shape": [
+          2,
+          2
+        ],
+        "terminal_column_excluded": true
+      },
+      "expected": "delta inputs contain only S_0 through S_(N-1)",
+      "tolerance": "exact array equality"
+    },
+    {
+      "check": "Gross-P&L expectation versus exact Black-Scholes benchmark",
+      "status": "pass",
+      "observed": {
+        "case_i_N15": {
+          "expected": 4.951485294752439,
+          "observed": 4.927882002113916,
+          "mc_se": 0.0775906470499467,
+          "absolute_se_deviation": 0.3042028071157823
+        },
+        "case_i_N30": {
+          "expected": 4.951485294752439,
+          "observed": 4.907903751078293,
+          "mc_se": 0.0563373110869985,
+          "absolute_se_deviation": 0.7735822465301148
+        },
+        "case_i_N60": {
+          "expected": 4.951485294752439,
+          "observed": 4.948368268160973,
+          "mc_se": 0.0408910061544033,
+          "absolute_se_deviation": 0.07622768145387748
+        },
+        "case_i_N120": {
+          "expected": 4.951485294752439,
+          "observed": 4.922902121711874,
+          "mc_se": 0.0304190869053008,
+          "absolute_se_deviation": 0.9396459903464216
+        },
+        "case_i_N240": {
+          "expected": 4.951485294752439,
+          "observed": 4.907110449896954,
+          "mc_se": 0.0233896139913483,
+          "absolute_se_deviation": 1.8972029581975793
+        },
+        "case_i_N480": {
+          "expected": 4.951485294752439,
+          "observed": 4.922811585766115,
+          "mc_se": 0.0187882674379196,
+          "absolute_se_deviation": 1.5261497144996603
+        },
+        "case_i_N960": {
+          "expected": 4.951485294752439,
+          "observed": 4.935802579162734,
+          "mc_se": 0.0160756154627256,
+          "absolute_se_deviation": 0.9755592640337207
+        },
+        "case_i_N1920": {
+          "expected": 4.951485294752439,
+          "observed": 4.941881904608583,
+          "mc_se": 0.0144032028736641,
+          "absolute_se_deviation": 0.6667537927564501
+        },
+        "case_ii_N15": {
+          "expected": 30.05318687007135,
+          "observed": 29.662155590975505,
+          "mc_se": 0.2400180488655337,
+          "absolute_se_deviation": 1.6291744764366203
+        },
+        "case_ii_N30": {
+          "expected": 30.05318687007135,
+          "observed": 29.77035531348557,
+          "mc_se": 0.1799683279315768,
+          "absolute_se_deviation": 1.5715629513061395
+        },
+        "case_ii_N60": {
+          "expected": 30.05318687007135,
+          "observed": 29.864024884911483,
+          "mc_se": 0.1395778327208992,
+          "absolute_se_deviation": 1.3552437480392503
+        },
+        "case_ii_N120": {
+          "expected": 30.05318687007135,
+          "observed": 29.87493079311173,
+          "mc_se": 0.1124536375804148,
+          "absolute_se_deviation": 1.585151719366575
+        },
+        "case_ii_N240": {
+          "expected": 30.05318687007135,
+          "observed": 29.920065113732687,
+          "mc_se": 0.0951927159962494,
+          "absolute_se_deviation": 1.398444775374502
+        },
+        "case_ii_N480": {
+          "expected": 30.05318687007135,
+          "observed": 29.91113423977508,
+          "mc_se": 0.0853128545412152,
+          "absolute_se_deviation": 1.6650788566410393
+        },
+        "case_ii_N960": {
+          "expected": 30.05318687007135,
+          "observed": 29.952685969970915,
+          "mc_se": 0.0798021440217755,
+          "absolute_se_deviation": 1.2593759394861845
+        },
+        "case_ii_N1920": {
+          "expected": 30.05318687007135,
+          "observed": 29.959837711838013,
+          "mc_se": 0.0768658446923475,
+          "absolute_se_deviation": 1.214442625420481
+        }
+      },
+      "expected": "Q * (BS_call(sigma_i) - BS_call(sigma_r))",
+      "tolerance": "flag deviations above 4 Monte Carlo SE"
+    },
+    {
+      "check": "Matched-volatility, zero-cost sanity check",
+      "status": "pass",
+      "observed": {
+        "mean_terminal_pnl": -9.135039827391164e-05,
+        "mc_se": 9.017402879468598e-05,
+        "seed": 2529239364
+      },
+      "expected": 0.0,
+      "tolerance": "absolute mean <= 4 * SE = 0.00036069612"
+    },
+    {
+      "check": "Fixed-seed reproducibility",
+      "status": "pass",
+      "observed": {
+        "max_absolute_difference": 0.0
+      },
+      "expected": "identical paths for identical seed",
+      "tolerance": "exact equality"
+    },
+    {
+      "check": "Saved-output integrity and pathwise summary recomputation",
+      "status": "pass",
+      "observed": {
+        "summary_rows_2000": 18,
+        "summary_rows_20000": 18,
+        "benchmark_rows": 72,
+        "maximum_mean_recompute_error_option_unit": 9.8879238130678e-17,
+        "required_files_present": true,
+        "all_numeric_outputs_finite": true
+      },
+      "expected": "18 rows per sample size; 72 benchmark metric rows; pathwise stats reproduce summaries",
+      "tolerance": "means and SDs agree to floating-point tolerance"
+    }
+  ],
+  "warnings": [],
+  "gross_pnl_diagnostics": {
+    "case_i_N15": {
+      "expected": 4.951485294752439,
+      "observed": 4.927882002113916,
+      "mc_se": 0.0775906470499467,
+      "absolute_se_deviation": 0.3042028071157823
+    },
+    "case_i_N30": {
+      "expected": 4.951485294752439,
+      "observed": 4.907903751078293,
+      "mc_se": 0.0563373110869985,
+      "absolute_se_deviation": 0.7735822465301148
+    },
+    "case_i_N60": {
+      "expected": 4.951485294752439,
+      "observed": 4.948368268160973,
+      "mc_se": 0.0408910061544033,
+      "absolute_se_deviation": 0.07622768145387748
+    },
+    "case_i_N120": {
+      "expected": 4.951485294752439,
+      "observed": 4.922902121711874,
+      "mc_se": 0.0304190869053008,
+      "absolute_se_deviation": 0.9396459903464216
+    },
+    "case_i_N240": {
+      "expected": 4.951485294752439,
+      "observed": 4.907110449896954,
+      "mc_se": 0.0233896139913483,
+      "absolute_se_deviation": 1.8972029581975793
+    },
+    "case_i_N480": {
+      "expected": 4.951485294752439,
+      "observed": 4.922811585766115,
+      "mc_se": 0.0187882674379196,
+      "absolute_se_deviation": 1.5261497144996603
+    },
+    "case_i_N960": {
+      "expected": 4.951485294752439,
+      "observed": 4.935802579162734,
+      "mc_se": 0.0160756154627256,
+      "absolute_se_deviation": 0.9755592640337207
+    },
+    "case_i_N1920": {
+      "expected": 4.951485294752439,
+      "observed": 4.941881904608583,
+      "mc_se": 0.0144032028736641,
+      "absolute_se_deviation": 0.6667537927564501
+    },
+    "case_ii_N15": {
+      "expected": 30.05318687007135,
+      "observed": 29.662155590975505,
+      "mc_se": 0.2400180488655337,
+      "absolute_se_deviation": 1.6291744764366203
+    },
+    "case_ii_N30": {
+      "expected": 30.05318687007135,
+      "observed": 29.77035531348557,
+      "mc_se": 0.1799683279315768,
+      "absolute_se_deviation": 1.5715629513061395
+    },
+    "case_ii_N60": {
+      "expected": 30.05318687007135,
+      "observed": 29.864024884911483,
+      "mc_se": 0.1395778327208992,
+      "absolute_se_deviation": 1.3552437480392503
+    },
+    "case_ii_N120": {
+      "expected": 30.05318687007135,
+      "observed": 29.87493079311173,
+      "mc_se": 0.1124536375804148,
+      "absolute_se_deviation": 1.585151719366575
+    },
+    "case_ii_N240": {
+      "expected": 30.05318687007135,
+      "observed": 29.920065113732687,
+      "mc_se": 0.0951927159962494,
+      "absolute_se_deviation": 1.398444775374502
+    },
+    "case_ii_N480": {
+      "expected": 30.05318687007135,
+      "observed": 29.91113423977508,
+      "mc_se": 0.0853128545412152,
+      "absolute_se_deviation": 1.6650788566410393
+    },
+    "case_ii_N960": {
+      "expected": 30.05318687007135,
+      "observed": 29.952685969970915,
+      "mc_se": 0.0798021440217755,
+      "absolute_se_deviation": 1.2593759394861845
+    },
+    "case_ii_N1920": {
+      "expected": 30.05318687007135,
+      "observed": 29.959837711838013,
+      "mc_se": 0.0768658446923475,
+      "absolute_se_deviation": 1.214442625420481
+    }
+  },
+  "validation_seed": {
+    "gbm_moments": 3555460221,
+    "matched_volatility": 2529239364
+  }
+}

@@ -1,0 +1,19 @@
+case,parameter,published_value,unit,source_table
+case_i,u,0.5692,percent,Table 2
+case_i,c,0.0151,percent,Table 2
+case_i,p,0.2461,percent,Table 2
+case_i,f,0.0004,percent,Table 2
+case_i,N_star,239,hedges,Table 2
+case_i,C_N_star,0.2334,percent,Table 2
+case_i,u_minus_C_N_star,0.3358,percent,Table 2
+case_i,sqrt_V_N_star,0.3781,percent,Table 2
+case_i,S_N_star,0.89,sharpe,Table 2
+case_ii,u,1.8558,percent,Table 2
+case_ii,c,0.0571,percent,Table 2
+case_ii,p,0.5998,percent,Table 2
+case_ii,f,0.0040,percent,Table 2
+case_ii,N_star,129,hedges,Table 2
+case_ii,C_N_star,0.6485,percent,Table 2
+case_ii,u_minus_C_N_star,1.2073,percent,Table 2
+case_ii,sqrt_V_N_star,0.9300,percent,Table 2
+case_ii,S_N_star,1.30,sharpe,Table 2

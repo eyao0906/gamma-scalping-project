@@ -1,0 +1,79 @@
+{
+  "run_date_utc": "2026-12-05T05:18:51.889759+00:00",
+  "execution_seconds": 7.761904899962246,
+  "python_version": "3.14.7",
+  "package_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "matplotlib_version": "3.11.2",
+  "rng": "numpy.random.Generator(PCG64)",
+  "master_seed": 972,
+  "seed_allocation": {
+    "case_i": {
+      "standard_grid": 2464119269,
+      "published_analytical_optimum_239": 3770896310
+    },
+    "case_ii": {
+      "standard_grid": 2116405587,
+      "published_analytical_optimum_129": 256394233
+    }
+  },
+  "sample_sizes": [
+    2000,
+    20000
+  ],
+  "model_parameters": {
+    "case_i": {
+      "S0": 1.0,
+      "K": 1.0,
+      "T": 1.0,
+      "sigma_i": 0.165,
+      "sigma_r": 0.15,
+      "spread": 0.001,
+      "rate": 0.0,
+      "dividend_yield": 0.0,
+      "position": "short_european_call"
+    },
+    "case_ii": {
+      "S0": 1.0,
+      "K": 1.0,
+      "T": 1.0,
+      "sigma_i": 0.3,
+      "sigma_r": 0.25,
+      "spread": 0.004,
+      "rate": 0.0,
+      "dividend_yield": 0.0,
+      "position": "short_european_call"
+    }
+  },
+  "standard_frequencies": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    480,
+    960,
+    1920
+  ],
+  "published_analytical_optima": {
+    "case_i": 239,
+    "case_ii": 129
+  },
+  "trade_notional_convention": "Q=1000/(0.5*S0^2*BS_gamma); unrounded Q used; pathwise arrays per option unit",
+  "trade_notionals": {
+    "case_i": 830.0071478866589,
+    "case_ii": 1520.9922370814916
+  },
+  "transaction_cost_convention": "spread/2 at opening and each delta adjustment, including maturity settlement delta",
+  "maturity_delta_convention": "1 if S_T>K, 0 otherwise (ATM assigned 0)",
+  "configuration_file": "config/experiment.json",
+  "source_benchmark_files": [
+    "references\\benchmarks\\sepp_table2_diffusion.csv",
+    "references\\benchmarks\\sepp_table3_case1.csv",
+    "references\\benchmarks\\sepp_table5_case2.csv"
+  ],
+  "git_commit": null
+}

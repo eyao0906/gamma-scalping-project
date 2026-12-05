@@ -1,0 +1,37 @@
+{
+  "master_seed": 972,
+  "rng": "numpy.random.Generator(PCG64)",
+  "sample_sizes": [2000, 20000],
+  "finest_steps": 1920,
+  "batch_size": 512,
+  "frequencies": [15, 30, 60, 120, 240, 480, 960, 1920],
+  "published_analytic_optima": {
+    "case_i": 239,
+    "case_ii": 129
+  },
+  "notional_target_cash_gamma": 1000.0,
+  "cases": {
+    "case_i": {
+      "S0": 1.0,
+      "K": 1.0,
+      "T": 1.0,
+      "sigma_i": 0.165,
+      "sigma_r": 0.15,
+      "spread": 0.001,
+      "rate": 0.0,
+      "dividend_yield": 0.0,
+      "position": "short_european_call"
+    },
+    "case_ii": {
+      "S0": 1.0,
+      "K": 1.0,
+      "T": 1.0,
+      "sigma_i": 0.30,
+      "sigma_r": 0.25,
+      "spread": 0.004,
+      "rate": 0.0,
+      "dividend_yield": 0.0,
+      "position": "short_european_call"
+    }
+  }
+}
