@@ -38,3 +38,14 @@ quarto render paper/report.qmd --to pdf
 ```
 
 The report uses the saved numerical results and figures; rendering does not run the simulation. Quarto writes `paper/report.pdf` and the retained `paper/report.tex` source.
+
+## Render Presentation
+
+From the repository root, regenerate the presentation charts and render the Beamer deck:
+
+```powershell
+py -3.14 presentation/generate_figures.py
+quarto render presentation/Presentation.qmd --to beamer
+```
+
+The chart script reads the frozen Phase 1 CSV outputs only; it does not rerun the simulation. Quarto writes `presentation/Presentation.pdf` and the retained `presentation/Presentation.tex` source.
