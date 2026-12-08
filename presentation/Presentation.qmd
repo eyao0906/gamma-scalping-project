@@ -25,7 +25,7 @@ format:
       \setbeamercolor{title}{fg=Accent}
       \setbeamercolor{frametitle}{fg=Accent}
       \setbeameroption{hide notes}
-            \usepackage{booktabs}
+      \usepackage{booktabs}
       \usepackage{graphicx}
       \usepackage{adjustbox}
       \usepackage{tikz}
@@ -36,7 +36,7 @@ execute:
 
 ## The economic question: how often should we hedge?
 
-A short option earns a variance premium, but the hedge must be maintained through costly transactions.
+A short option can earn a variance premium, but the hedge must be maintained through costly transactions.
 
 ::: {.columns}
 ::: {.column width="48%"}
@@ -100,7 +100,7 @@ Sepp approximates the moments of the gamma-weighted P&L by
 
 $$
 \mathbb E[\Pi_T^g]\approx U,\quad
-\mathbb E[TC_R]\approx c\sqrt N,\quad
+\mathbb E[TC_R]\approx b+c\sqrt N,\quad
 V(N)\approx\frac{p}{N}+f.
 $$
 
@@ -123,7 +123,7 @@ $$
 \boxed{\mathcal S(N)\approx\frac{u-c\sqrt N}{\sqrt{T(p/N+f)}}}
 $$
 
-{\footnotesize $u$: gross mean after frequency-independent costs; random cost effects omitted from $V$. Sepp, Eqs. (3.9)--(3.12).}
+{\footnotesize $u$: gross mean after fixed costs (including $b$ for jumps); random costs omitted from $V$. Sepp, Eqs. (3.9)--(3.12).}
 
 ::: {.notes}
 The contribution is not a separate optimization for every model. Sepp approximates all four through the same functional form. In diffusion, the mean is approximated by the variance spread times midpoint expected cash gamma. The expected rebalancing cost grows with square root of N because the typical size of each trade decreases as one over square root of N, but there are N trades. Squared-return fluctuations generate the inverse-N term; residual risk remains even with very fine hedging. The Sharpe objective combines these effects after fixed costs. Sepp neglects random transaction-cost effects in variance, which we will examine later.
