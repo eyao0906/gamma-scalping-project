@@ -74,11 +74,11 @@ Sepp approximates the first two moments of the gamma-weighted P&L in @eq-discret
 
 $$
 \mathbb E[\Pi_T^g(N)]\approx U,\qquad
-\mathbb E[TC_R(N)]\approx c\sqrt N,\qquad
+\mathbb E[TC_R(N)]\approx b+c\sqrt N,\qquad
 V(N)\approx \frac{p}{N}+f.
 $$ {#eq-moments}
 
-The expected gross profit $U$ is approximately independent of frequency within the framework. Under constant statistical volatility $\sigma_r$, Sepp uses the midpoint approximation $U\approx(\sigma_i^2-\sigma_r^2)T\bar G$, where $\bar G$ is the expected cash gamma at $T/2$. This approximates the accumulated gamma-weighted variance premium, not the profit on every path.
+The expected gross profit $U$ is approximately independent of frequency within the framework; $b$ is zero in the diffusion and pure stochastic-volatility approximations and represents the frequency-independent jump-related cost in the jump models. Under constant statistical volatility $\sigma_r$, Sepp uses the midpoint approximation $U\approx(\sigma_i^2-\sigma_r^2)T\bar G$, where $\bar G$ is the expected cash gamma at $T/2$. This approximates the accumulated gamma-weighted variance premium, not the profit on every path.
 
 The cost relationship follows from the typical size of a delta adjustment. With proportional bid--ask spread $k$, trading $|\Delta_j-\Delta_{j-1}|$ shares incurs $(k/2)S_j|\Delta_j-\Delta_{j-1}|$. Since a typical diffusion return is of order $\sqrt h$, $N$ adjustments of this size give an expected cost of order $\sqrt N$. For diffusion, Sepp's Eq. (4.5) gives $c=k\bar G\sigma_r\sqrt{2T/\pi}$. Opening costs and, where applicable, the additional expected cost of trading after jumps are treated separately in the model coefficients.
 
@@ -111,7 +111,7 @@ N^*\approx\frac{\pi T}{8}
 \left(\frac{\sigma_i^2}{\sigma_r^2}-1\right)^2.
 $$
 
-The square dependence on the cost and variance-premium terms explains the sensitivity of the hedge schedule: halving the spread approximately quadruples the optimal number of intervals under these assumptions. These are simplified comparative statics, not an exact prescription when residual risk or entry costs are material.
+The square dependence on the cost and variance-premium terms explains the sensitivity of the hedge schedule: halving the spread approximately quadruples the optimal number of intervals under these assumptions. In the same limiting approximation the expected gamma factor cancels from the maximum Sharpe, which is inversely proportional to the spread and approximately quadratic in a small relative volatility premium. The apparent weak dependence on strike and maturity is a feature of this limiting calculation, not of the full model. These are simplified comparative statics, not an exact prescription when residual risk or entry costs are material.
 
 # How underlying dynamics change the answer
 
