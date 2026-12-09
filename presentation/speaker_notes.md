@@ -6,7 +6,7 @@ Target slot: ten minutes. The main talk is planned for 9:35; backup frames are u
 
 **Duration:** 0:15 · **Cumulative target:** 0:15
 
-Today I will discuss the main insights of Sepp's 2013 paper on delta hedging under transaction costs, then use our diffusion-based benchmark to examine the accuracy of its analytical approximation.
+Today I will discuss the main insights of Sepp's 2013 paper on delta hedging under transaction costs, then use our diffusion-based benchmark to examine the profit, cost and risk relationships behind its Sharpe optimization.
 
 ## Frame 2 — The economic question: how often should we hedge?
 
@@ -24,55 +24,47 @@ The delta hedge removes the first-order exposure to spot movements. Using the pr
 
 **Duration:** 0:55 · **Cumulative target:** 2:50
 
-The contribution is not a separate optimization for every model. Sepp approximates all four through the same functional form. In diffusion, the mean is approximated by the variance spread times midpoint expected cash gamma. The expected rebalancing cost grows with square root of N because the typical size of each trade decreases as one over square root of N, but there are N trades. Squared-return fluctuations generate the inverse-N term; residual risk remains even with very fine hedging. The Sharpe objective combines these effects after fixed costs. Sepp neglects random transaction-cost effects in variance, which we will examine later.
+The contribution is not a separate optimization for every model. Sepp approximates all four through the same functional form. In diffusion, the mean is approximated by the variance spread times midpoint expected cash gamma. The expected rebalancing cost grows with square root of N because the typical size of each trade decreases as one over square root of N, but there are N trades. Squared-return fluctuations generate the inverse-N term; residual risk remains even with very fine hedging. The Sharpe objective combines these effects after fixed costs. Sepp neglects random transaction-cost effects in the variance approximation; the backup illustrates this limitation.
 
-## Frame 5 — The optimal frequency is conditional on cost and risk
+## Frame 5 — Optimal hedging depends on profit, cost and risk
 
-**Duration:** 0:55 · **Cumulative target:** 3:45
+**Duration:** 0:50 · **Cumulative target:** 3:40
 
-Writing x as the square root of the number of intervals gives the cubic on the slide, an equivalent version of Sepp's stationary condition. Its left side increases on the positive domain, so the continuous maximizer is unique. The economic conclusion is straightforward: increasing available profit supports finer hedging; increasing transaction costs or irreducible risk makes extra adjustments less valuable. In the simplified case with no residual variance, half of available expected profit is spent on rebalancing. That rule is illustrative, not an exact result for models with large residual risk.
+Sepp's optimum rises with available profit and falls with trading costs or irreducible risk, holding the other coefficients fixed. In the limiting case with no residual variance, the optimal number of intervals is the square of available profit divided by twice the cost coefficient; half of available profit goes to rebalancing. For the published results that follow, Sepp uses two hypothetical market settings. Case I has lower volatility and a tighter spread; Case II has higher volatility and a wider spread. Their relative volatility premiums are ten and twenty percent. Several parameters change together, so the cases are not an isolated cost sensitivity test.
 
 ## Frame 6 — Equal expected variance does not imply equal Sharpe
 
-**Duration:** 1:05 · **Cumulative target:** 4:50
+**Duration:** 1:05 · **Cumulative target:** 4:45
 
-In Sepp's four models, the statistical expected quadratic variance is matched within each case. Jumps cannot be hedged away by trading more frequently between jumps, and require additional trades after a discontinuity. Stochastic variance itself remains random and affects the relation between cash gamma and realized variance. Sepp finds that the autocovariance correction can raise mean short-option profit, because high realized variance can be associated with lower gamma, but the increase in P&L volatility dominates. The combined model incorporates both effects. The table reports Sepp's published analytical results: even at matched expected quadratic variance the preferred frequency and attainable Sharpe decline materially under his calibrations. These are not results of our simulation.
+Within each of the two market settings just introduced, Sepp matches expected quadratic variance across the four statistical models. Jumps cannot be hedged away by trading more frequently between jumps, and require additional trades after a discontinuity. Stochastic variance itself remains random and affects the relation between cash gamma and realized variance. Sepp finds that the autocovariance correction can raise mean short-option profit, because high realized variance can be associated with lower gamma, but the increase in P&L volatility dominates. The combined model incorporates both effects. The table reports Sepp's published analytical results: even at matched expected quadratic variance the preferred frequency and attainable Sharpe decline materially under his calibrations. These are not results of our simulation.
 
 ## Frame 7 — From a fixed-time optimum to adaptive hedging bands
 
-**Duration:** 0:55 · **Cumulative target:** 5:45
+**Duration:** 0:55 · **Cumulative target:** 5:40
 
-The time-based optimum is also a convenient input for constructing adaptive rules. The expected Brownian first exit time motivates the price band. The delta band multiplies by a representative spot-scaled gamma, so hedge sensitivity informs the threshold. The non-diffusion extension substitutes the square root of expected quadratic variance as a heuristic. The original Monte Carlo results for the diffusion model show higher Sharpes for the mapped bands than for the time-based reference. But the actual numbers of trades are random and not equal across strategies, and delta bands can trigger frequent trading near the strike. The table is published evidence, not an independent band simulation.
+The time-based optimum is also a convenient input for constructing adaptive rules. The price trigger uses the absolute proportional move since the previous hedge. The expected Brownian first exit time motivates the price band. The delta band multiplies by a representative spot-scaled gamma, so hedge sensitivity informs the threshold. The non-diffusion extension substitutes the square root of expected quadratic variance as a heuristic. The original Monte Carlo results for the diffusion model show higher Sharpes for the mapped bands than for the time-based reference. But the actual numbers of trades are random and not equal across strategies, and delta bands can trigger frequent trading near the strike. The table is published evidence, not an independent band simulation.
 
 ## Frame 8 — The framework also informs trade selection and maturity
 
-**Duration:** 0:50 · **Cumulative target:** 6:35
+**Duration:** 0:50 · **Cumulative target:** 6:30
 
-One can use the objective in reverse: how large must the implied-volatility premium be to cover costs and meet a target Sharpe? The coefficients may themselves change with implied volatility. Sepp also varies maturity under the Case II settings: optimal Sharpe peaks around one or two months, while the optimal time between hedge adjustments rises from around three trading days to seven or eight days at long maturities. Total number of intervals is not frequency per year. Finally, the paper finds skewness particularly sensitive to models and strategies; stochastic volatility can produce negative skew. Sharpe is a useful trade-level measure, not a complete description of tail risk.
+One can use the objective in reverse: how large must the implied-volatility premium be to cover costs and meet a target Sharpe? The coefficients may themselves change with implied volatility. Sepp also varies maturity under the Case II settings: optimal Sharpe peaks around one or two months. Optimal rehedging intervals tend to lengthen with maturity, especially under stochastic volatility, from about three days to seven or eight days; diffusion implies shorter intervals. Total number of intervals is not frequency per year. Finally, the paper finds skewness particularly sensitive to models and strategies; stochastic volatility can produce negative skew. Sharpe is a useful trade-level measure, not a complete description of tail risk.
 
 ## Frame 9 — Independent numerical illustration: fixed-time diffusion
 
-**Duration:** 0:50 · **Cumulative target:** 7:25
+**Duration:** 0:40 · **Cumulative target:** 7:10
 
-The independent experiment examines Sepp's expected profit, transaction cost and P&L variance approximations, and the resulting Sharpe-maximizing hedging frequency. We use the original two one-year at-the-money call settings, with initial cash gamma scaled to one thousand. Twenty thousand exact GBM paths are shared across the eight standard frequencies; the published analytical frequencies are evaluated separately. Net P&L deducts opening and subsequent trading costs. Under our zero-drift GBM model, predictable stock-trading gains have zero expectation, so the exact expected gross profit is the difference between the two Black–Scholes premiums. The independent implementation is restricted to fixed-time diffusion in Tables 3 and 5.
+We now examine both previously introduced cases under constant-volatility GBM and fixed-time hedging. Twenty thousand exact paths per case are shared across eight standard frequencies; the published analytical frequencies are evaluated separately. We use exact portfolio accounting and reconstruct the analytical curves from published coefficients, rather than fitting them to simulation. Because the stock is a martingale and the hedge is bounded and predictable, expected stock-trading gains vanish. The gross mean equals the difference between the two option premiums, scaled by the trade notional for the results.
 
 ## Frame 10 — Numerical evidence for the profit--cost--risk framework
 
-**Duration:** 1:00 · **Cumulative target:** 8:25
+**Duration:** 1:00 · **Cumulative target:** 8:10
 
-Before comparing Sharpe ratios, consider the individual quantities that determine them.
-
-First, expected gross profit remains close to thirty across all hedging frequencies, consistent with our exact theoretical expectation of 30.05.
-
-Second, transaction costs increase substantially. Subsequent rebalancing cost divided by the square root of frequency approaches 0.871, close to Sepp's analytical coefficient of 0.869.
-
-Third, gross P&L volatility decreases as the hedge is adjusted more frequently. This supports the general reduction in discretization risk predicted by the framework, although the precise variance approximation is not exact.
-
-We therefore observe the two competing effects: increasing frequency reduces risk but also reduces expected net profitability. These are the ingredients of the Sharpe ratio optimization.
+The independent results support the same economic mechanism in both settings. First, gross mean remains close to its exact theoretical value of 4.95 in Case I and 30.05 in Case II. Second, increasing the number of hedge intervals from 60 to 240 nearly doubles subsequent rebalancing costs in both cases: the multipliers are 1.975 and 1.968, close to the theoretical two. Third, gross P&L volatility decreases as hedging becomes more frequent, consistent with lower discretization risk; this does not establish the exact variance functional form. Net standard deviation is the risk measure used for simulated Sharpe. At the highest frequency, both cases have negative expected net profit. These are the competing effects that determine the optimal frequency.
 
 ## Frame 11 — The competing effects generate an intermediate Sharpe maximum
 
-**Duration:** 0:45 · **Cumulative target:** 9:10
+**Duration:** 0:45 · **Cumulative target:** 8:55
 
 Combining expected net profit with P&L volatility produces these Sharpe ratio curves.
 
@@ -82,15 +74,15 @@ The independent Monte Carlo results closely reproduce Sepp's published findings 
 
 The numerical experiment therefore supports the central economic mechanism of Sepp's framework.
 
-## Frame 12 — Conclusions
+## Frame 12 — Key takeaways: how should we hedge?
 
-**Duration:** 0:25 · **Cumulative target:** 9:35
+**Duration:** 0:40 · **Cumulative target:** 9:35
 
-Sepp provides a common analytical framework balancing expected volatility-trading profit, costs and residual risk. Price dynamics, rebalancing rules and maturity influence the preferred policy, and the framework informs the required implied-volatility premium. Our fixed-time GBM replication supports the individual relationships and reproduces the intermediate Sharpe-maximizing region. Approximation limitations are supplementary.
+Sepp's framework tells us to hedge more when available expected profit supports extra trading, but less when costs or irreducible risk are higher. Under his calibrations, jumps and stochastic volatility reduce the preferred frequency and attainable Sharpe. Adaptive rules can improve on the fixed-time reference; the framework also informs entry premiums and maturity. Our own fixed-time GBM results support stable gross means, square-root cost scaling and declining gross risk. Case I's 240 and 480 intervals are nearly tied; Case II peaks at 240 on our grid. These are conditional results, not universal trading prescriptions.
 
-## Backup A | Exact GBM expectation
+## Backup A | Gross expectation and optimal frequency
 
-The exact accounting identity and martingale property remove expected trading gains. This does not replace Sepp's variance or cost framework.
+The exact accounting identity and martingale property remove expected trading gains. Separately, the cubic is obtained by differentiating Sepp's approximate Sharpe objective after substituting x = square root of N; integer feasibility must be checked.
 
 ## Backup B | Published and replicated benchmarks
 
