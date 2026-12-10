@@ -262,18 +262,20 @@ benchmark, not as a substitute for the broader results.}
 
 \begin{frame}{Delta hedging leaves gamma-weighted variance exposure}
 \protect\phantomsection\label{delta-hedging-leaves-gamma-weighted-variance-exposure}
-Sell one European call and hold its implied-volatility delta. With zero
-rates and dividends,
+Sell one European call and hold its implied-volatility (\(\sigma_i\))
+delta. With zero rates and dividends, by Black-Scholes PDE:
 
 \[
+d\Pi_t^g=-\Theta_t\,dt-\frac12\Gamma_t(dS_t)^2 \rightarrow
 d\Pi_t^g=G_t(\sigma_i^2-v_t)\,dt,\qquad
 G_t=\tfrac12 S_t^2\Gamma_t
 \]
 
-for continuous hedging of a diffusion with instantaneous variance
-\(v_t\).
+for continuous hedging of a diffusion \(S_t\) with instantaneous
+variance \(v_t\).
 
-At fixed hedge dates, \(h=T/N\) and \(R_j\) is the fractional return:
+At fixed hedge dates, \(h=T/N\) and \(R_j = \frac{S_{j+1}-S_j}{S_j}\) is
+the fractional return:
 
 \[
 \Pi_T^g(N)\approx\sum_{j=0}^{N-1}G_{t_j}
@@ -308,66 +310,127 @@ exposure. The paper fixes implied volatility and holds to maturity, so
 changing vega exposure is outside its main model.}
 \end{frame}
 
-\begin{frame}{One analytical framework, four statistical models}
-\protect\phantomsection\label{one-analytical-framework-four-statistical-models}
-Sepp approximates the moments of the gamma-weighted P\&L by
+\begin{frame}{From diffusion intuition to a common Sharpe framework}
+\protect\phantomsection\label{from-diffusion-intuition-to-a-common-sharpe-framework}
+Approximate cash gamma by \(\bar G\) and assume independent diffusion
+returns:
+\(h=T/N,\qquad R_j\approx\sigma_r\sqrt h Z_j, \quad Z_j\sim N(0,1).\)
+
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\jot}{3pt}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.32\textwidth}
+\small
+\textbf{\textcolor{Accent}{Expected profit}}
 
 \[
-\mathbb E[\Pi_T^g]\approx U,\quad
-\mathbb E[TC_R]\approx b+c\sqrt N,\quad
-V(N)\approx\frac{p}{N}+f.
+\begin{aligned}
+\mathbb E[R_j^2]&\approx\sigma_r^2h\\
+\mathbb E[\Pi_T^g]
+&\approx N\bar Gh(\sigma_i^2-\sigma_r^2)\\
+&=\bar GT(\sigma_i^2-\sigma_r^2)
+\end{aligned}
 \]
 
-\begin{columns}[T]
-\begin{column}{0.48\linewidth}
-\textbf{Reward}
+\[
+\boxed{\mathbb E[\Pi_T^g]\approx U}
+\]
 
-\begin{itemize}
-\tightlist
-\item
-  \(U\): frequency-independent gross mean.
-\item
-  \(c\sqrt N\): many smaller trades still increase expected costs.
-\end{itemize}
+{\footnotesize Frequency(N)-independent gross mean.}
 \end{column}
 
-\begin{column}{0.48\linewidth}
-\textbf{Risk}
+\begin{column}{0.34\textwidth}
+\small
+\textbf{\textcolor{CostColor}{Transaction costs}}
 
-\begin{itemize}
-\tightlist
-\item
-  \(p/N\): reducible discretization variance.
-\item
-  \(f\): irreducible variance from model mismatch, jumps or random
-  variance.
-\end{itemize}
+\[
+\begin{aligned}
+\text{Define } k&=\frac{S_{\rm ask}-S_{\rm bid}}{S_{\rm mid}}\\
+TC_j&\approx k\bar G|R_j|\\
+\mathbb E[TC_R]
+&\approx k\bar G\sigma_r
+\sqrt{\frac{2T}{\pi}}\sqrt N
+\end{aligned}
+\]
+
+\[
+\boxed{\mathbb E[TC_R]\approx b+c\sqrt N}
+\]
+
+{\footnotesize Increasing cumulative trading costs.}
 \end{column}
+
+\begin{column}{0.30\textwidth}
+\small
+\textbf{\textcolor{Accent}{P\&L variance}}
+
+\[
+\begin{aligned}
+\operatorname{Var}(R_j^2)&\approx2\sigma_r^4h^2\\
+V(N)&\approx2N\bar G^2\sigma_r^4h^2\\
+&=\frac{2\bar G^2\sigma_r^4T^2}{N}
+\end{aligned}
+\]
+
+\[
+\boxed{V(N)\approx p/N+f}
+\]
+
+{\footnotesize Reducible and irreducible risk.}
+\end{column}
+
 \end{columns}
 
-\[
-\boxed{\mathcal S(N)\approx\frac{u-c\sqrt N}{\sqrt{T(p/N+f)}}}
-\]
+\medskip
+\endgroup
 
-\footnotesize \(u\): gross mean after fixed costs (including \(b\) for
-jumps); random costs omitted from \(V\). Sepp, Eqs. (3.9)--(3.12).
+\textbf{Generalized Sharpe objective:}
+\(\mathcal S(N)\approx \frac{u-c\sqrt N}{\sqrt{T(p/N+f)}}\)
 
-\note{The contribution is not a separate optimization for every model.
-Sepp approximates all four through the same functional form. In
-diffusion, the mean is approximated by the variance spread times
-midpoint expected cash gamma. The expected rebalancing cost grows with
-square root of N because the typical size of each trade decreases as one
-over square root of N, but there are N trades. Squared-return
-fluctuations generate the inverse-N term; residual risk remains even
-with very fine hedging. The Sharpe objective combines these effects
-after fixed costs. Sepp neglects random transaction-cost effects in the
-variance approximation; the backup illustrates this limitation.}
+\footnotesize
+
+\(b\): fixed jump costs; \(f\): residual variance; \(u=U-TC_0-b\). Sepp,
+Eqs. (3.9)--(3.12), (4.3)--(4.5).
+
+\note{Starting from the gross P\&L equation, Sepp characterizes expected
+profit, transaction costs and variance as functions of hedging
+frequency.
+
+To build intuition, consider independent diffusion returns and
+approximate cash gamma by a representative constant.
+
+First, expected squared returns are proportional to the interval length.
+Summing across all intervals therefore gives an expected gross profit
+independent of frequency.
+
+Second, transaction costs are proportional to the absolute change in
+delta. Under diffusion, each adjustment scales with one over the square
+root of N, so cumulative expected costs grow with the square root of N.
+
+Third, the variance of squared returns scales with the square of the
+interval length. Summing over N intervals therefore produces the
+inverse-N variance term.
+
+Sepp generalizes these relationships to accommodate
+frequency-independent jump costs and residual variance arising from
+random gamma, jumps and stochastic volatility.
+
+Combining expected net profit and annualized risk gives the common
+Sharpe objective, whose coefficients depend on the assumed underlying
+dynamics.}
 \end{frame}
 
 \begin{frame}{Optimal hedging depends on profit, cost and risk}
 \protect\phantomsection\label{optimal-hedging-depends-on-profit-cost-and-risk}
 For positive \(u,c,p\) and \(f\geq0\), Sepp's approximate objective has
-a unique positive continuous maximizer.
+a unique positive continuous maximizer. Set \(x=\sqrt N\),
+\(cf x^3+2cp x-up=0\), \(N^*={x^*}^2\).
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
@@ -383,9 +446,10 @@ a unique positive continuous maximizer.
 \begin{column}{0.48\textwidth}
 \textbf{Simplified case: $f=0$}
 $$
-N^*=\left(\frac{u}{2c}\right)^2
+N^*=\left(\frac{u}{2c}\right)^2\rightarrow c\sqrt{N^*}=\frac u2.
 $$
-Halving $c$ quadruples $N^*$, other inputs fixed.
+
+\footnotesize Halving $c$ quadruples $N^*$, other inputs fixed.
 \end{column}
 \end{columns}
 
@@ -528,8 +592,10 @@ Delta band & 1.12 & 1.65 \\
 \end{column}
 \end{columns}
 
-Adaptive rules have random trade counts; these examples do not prove
-universal superiority.
+Adaptive hedging concentrates trades when hedge adjustments are needed,
+rather than at predetermined times. The realized trade count is
+path-dependent, and the preferred rule depends on market dynamics and
+band selection.
 
 \footnotesize Sepp, Eqs. (3.5), (3.8). Representative gamma
 \(\bar\Gamma\) uses midpoint maturity and effective volatility.
@@ -568,7 +634,8 @@ u\geq c\sqrt N+s_*\sqrt{T(p/N+f)}.
   Optimal intervals tend to lengthen with maturity, especially under SV
   (about 3 to 7--8 days); diffusion implies shorter intervals.
 \item
-  Total intervals \(N^*\) and interval length \(T/N^*\) are distinct.
+  Longer maturity can imply more total hedge adjustments but less
+  frequent rebalancing, since the optimal rehedging interval is T/N*.
 \end{itemize}
 
 \textbf{Risk beyond standard deviation}
