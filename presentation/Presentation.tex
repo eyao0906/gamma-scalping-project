@@ -614,49 +614,83 @@ trading near the strike. The table is published evidence, not an
 independent band simulation.}
 \end{frame}
 
-\begin{frame}{The framework also informs trade selection and maturity}
-\protect\phantomsection\label{the-framework-also-informs-trade-selection-and-maturity}
+\begin{frame}{Trade selection and optimal option maturity}
+\protect\phantomsection\label{trade-selection-and-optimal-option-maturity}
 \textbf{Required volatility premium}
 
-A target annualized Sharpe \(s_*\) requires approximately
+To achieve a target annualized Sharpe \(s_*\):
+
+\begingroup
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
 
 \[
 u\geq c\sqrt N+s_*\sqrt{T(p/N+f)}.
 \]
 
-\textbf{Maturity} (Sepp's Case II)
+\endgroup
 
-\begin{itemize}
-\tightlist
-\item
-  Optimal Sharpe peaks around one to two months.
-\item
-  Optimal intervals tend to lengthen with maturity, especially under SV
-  (about 3 to 7--8 days); diffusion implies shorter intervals.
-\item
-  Longer maturity can imply more total hedge adjustments but less
-  frequent rebalancing, since the optimal rehedging interval is T/N*.
-\end{itemize}
+\smallskip
 
-\textbf{Risk beyond standard deviation}
+\begin{columns}[T,onlytextwidth]
 
-Skewness depends strongly on the model and hedge rule; jumps and
-stochastic volatility can worsen downside asymmetry.
+\begin{column}{0.49\textwidth}
+\centering
+\small
+\textbf{\textcolor{Accent}{Optimal Sharpe ratio}}
 
-\footnotesize Source: Sepp (2013), Figures 3--4 and Section 5.3.
-Parameter-dependent findings.
+\includegraphics[
+  width=\linewidth,
+  height=0.36\textheight,
+  keepaspectratio
+]{assets/Sepp_fig3.png}
 
-\note{One can use the objective in reverse: how large must the
-implied-volatility premium be to cover costs and meet a target Sharpe?
-The coefficients may themselves change with implied volatility. Sepp
-also varies maturity under the Case II settings: optimal Sharpe peaks
-around one or two months. Optimal rehedging intervals tend to lengthen
-with maturity, especially under stochastic volatility, from about three
-days to seven or eight days; diffusion implies shorter intervals. Total
-number of intervals is not frequency per year. Finally, the paper finds
-skewness particularly sensitive to models and strategies; stochastic
-volatility can produce negative skew. Sharpe is a useful trade-level
-measure, not a complete description of tail risk.}
+{\footnotesize Sepp (2013), Figures 3: Trade attractiveness.}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\centering
+\small
+\textbf{\textcolor{Accent}{Optimal rehedging period}}
+
+\includegraphics[
+  width=\linewidth,
+  height=0.36\textheight,
+  keepaspectratio
+]{assets/Sepp_fig4.png}
+
+{\footnotesize Sepp (2013), Figure 4: $250T/N^*$ trading days.}
+\end{column}
+
+\end{columns}
+
+\smallskip
+
+{\small
+\textbf{Takeaway:} Short maturities offer higher optimal
+Sharpe ratios, while longer maturities generally favour
+less frequent rebalancing.
+}
+
+\smallskip
+
+{\footnotesize Source: Sepp (2013), Figures 3--4,
+Case II parameters.}
+
+\note{Beyond choosing how often to hedge, Sepp's framework also helps
+determine whether a volatility trade is worth entering. Rearranging the
+Sharpe objective allows us to estimate the implied-volatility premium
+required to cover costs and achieve a target Sharpe.
+
+The left figure shows that under Case II, optimal Sharpe peaks at short
+maturities, around one to two months, before gradually declining.
+
+The right figure shows that optimal rehedging intervals generally
+increase with maturity, particularly under stochastic volatility.
+
+Therefore, the framework helps us determine which option maturity to
+trade, what volatility premium justifies the trade, and how frequently
+to hedge it.}
 \end{frame}
 
 \begin{frame}{Independent numerical illustration: fixed-time diffusion}
@@ -671,13 +705,14 @@ resulting Sharpe-maximizing frequency.
 \begin{itemize}
 \tightlist
 \item
-  Both previously introduced market cases.
+  Previously introduced Case I and Case II settings.
 \item
   Constant-volatility, zero-drift GBM.
 \item
   Fixed-time Black--Scholes delta hedging.
 \item
-  One-year ATM short call; \(Q=1000/G_0\).
+  One-year ATM short call;
+  \(\underbrace{Q=\frac{1000}{G_0}}_{\text{Trade notional}}, \underbrace{G_0=\tfrac12 S_0^2\Gamma_0}_{\text{Initial cash gamma}}.\)
 \end{itemize}
 \end{column}
 
@@ -691,22 +726,27 @@ resulting Sharpe-maximizing frequency.
 \item
   Eight frequencies: \(N=15\) to \(1920\).
 \item
-  Common paths across standard frequencies.
+  Common underlying paths.
 \item
-  Exact portfolio accounting; published analytical coefficients.
+  Sepp published coefficients u,c,p,f
+\item
+  TC(N)
+  \(=\frac{k}{2} \left(S_0|\Delta_0|+ \sum_{j=1}^{N}S_j|\Delta_j-\Delta_{j-1}| \right).\)
 \end{itemize}
 \end{column}
 \end{columns}
 
-\textbf{Exact first-moment benchmark} (per option unit):
+\footnotesize
 
-\[
-\mathbb E[\Pi_T^g]=C_0(\sigma_i)-C_0(\sigma_r).
-\]
+\(\Pi_T^g=C_0(\sigma_i)-(S_T-K)^++\sum_{j=0}^{N-1}\Delta_j(S_{j+1}-S_j)\).
+Since \(S_t\) is a martingale and \(\Delta_j\) is predictable,
+\(\mathbb E[\Delta_j(S_{j+1}-S_j)]=\mathbb E\left[\Delta_j\underbrace{\mathbb E[S_{j+1}-S_j \mid\mathcal F_{t_j}]}_{=0} \right]=0\)
+for all \(j\). \(\mathbb E[(S_T-K)^+]=C_0(\sigma_r)\). Therefore, the
+expected gross profit simplifies to
+\(\boxed{\mathbb E[\Pi_T^g]=C_0(\sigma_i)-C_0(\sigma_r)} \rightarrow \Pi_T^{net}=\Pi_T^g-TC(N).\)
 
-\footnotesize Reported monetary outcomes are scaled by \(Q\).
-Independent implementation: fixed-time diffusion only (Sepp, Tables 3
-and 5).
+\footnotesize Reported monetary outcomes scaled by \(Q\).
+Implementation: fixed-time diffusion only (Sepp, Tables 3 and 5).
 
 \note{We now examine both previously introduced cases under
 constant-volatility GBM and fixed-time hedging. Twenty thousand exact
@@ -797,7 +837,7 @@ Quantity & Case I & Case II \\
 \midrule
 Published analytical optimum & 239 & 129 \\
 Published MC best grid frequency & 480 & 240 \\
-Replicated MC best grid frequency & 240 & 240 \\
+Replicated MC best grid frequency & 240(near tie with 480) & 240 \\
 Replicated best grid Sharpe & 0.903 & 1.400 \\
 \bottomrule
 \end{tabular}\par}

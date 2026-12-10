@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>speaker_notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="speaker_notes_files/libs/clipboard/clipboard.min.js"></script>
+<script src="speaker_notes_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="speaker_notes_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="speaker_notes_files/libs/quarto-html/popper.min.js"></script>
+<script src="speaker_notes_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="speaker_notes_files/libs/quarto-html/anchor.min.js"></script>
+<link href="speaker_notes_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="speaker_notes_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="speaker_notes_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="speaker_notes_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="speaker_notes_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="speaking-notes" class="level1">
+<h1>Speaking notes</h1>
+<p>Target slot: ten minutes. The main talk is planned for 9:35; backup frames are untimed. Published results are attributed to Sepp; only the fixed-time GBM section is independently replicated.</p>
+<section id="frame-1-title" class="level2">
+<h2 class="anchored" data-anchor-id="frame-1-title">Frame 1 — Title</h2>
+<p><strong>Duration:</strong> 0:15 · <strong>Cumulative target:</strong> 0:15</p>
+<p>My choice of this paper was actually inspired by last week’s coding assignment, where we compared neural hedging with conventional Black–Scholes delta hedging for a short European call. One question that came up was it created a delta-neutral, short-gamma position, which was why hedging becomes more difficult near maturity if you did the volatility timing experiment. Negative gamma exposure can lead to significant hedging errors when stock prices move sharply.</p>
+<p>I did a bit more research after that, and today I will discuss the main insights of Sepp’s 2013 paper on delta hedging under transaction costs.</p>
+</section>
+<section id="frame-2-the-economic-question-how-often-should-we-hedge" class="level2">
+<h2 class="anchored" data-anchor-id="frame-2-the-economic-question-how-often-should-we-hedge">Frame 2 — The economic question: how often should we hedge?</h2>
+<p><strong>Duration:</strong> 0:45 · <strong>Cumulative target:</strong> 1:00</p>
+<p><span class="math inline">\(\Pi = -C + \Delta_C S\)</span></p>
+<p>Sepp’s objective is not simply to <strong>eliminate directional exposure</strong> through delta hedging, but to maximize the <strong>risk-adjusted profitability of a volatility trade under discrete hedging and transaction costs.</strong></p>
+<p>The economic motivation is the difference between implied volatility, which determines the option premium, and statistical volatility, which governs the underlying price dynamics. By selling an option when implied volatility exceeds expected realized volatility, the trader seeks to capture this volatility premium while neutralizing first-order directional exposure.</p>
+<p>However, more frequent hedging reduces discretization risk <strong>at the expense of higher transaction costs</strong>. Sepp develops an analytical framework to determine the optimal hedging frequency, the preferred rebalancing rule, and the volatility premium required to achieve a target Sharpe ratio.</p>
+</section>
+<section id="frame-3-delta-hedging-leaves-gamma-weighted-variance-exposure" class="level2">
+<h2 class="anchored" data-anchor-id="frame-3-delta-hedging-leaves-gamma-weighted-variance-exposure">Frame 3 — Delta hedging leaves gamma-weighted variance exposure</h2>
+<p><strong>Duration:</strong> 0:55 · <strong>Cumulative target:</strong> 1:55</p>
+<p>Mathematically, after cancelling the first-order price exposure, gross P&amp;L of a delta-hedged short call consists of positive theta income minus the gamma-weighted squared price movement. Because the short option benefits from time decay. However, because the call’s delta increases when the underlying price rises and decreases when it falls, maintaining a delta-neutral position requires buying high and selling low. This adverse rebalancing effect represents the negative gamma exposure, even in the absence of transaction costs. Then using the Black–Scholes PDE, we can express theta in terms of implied variance and cash gamma, yielding the continuous-time P&amp;L dynamics shown here.</p>
+<p>Then applying a second-order Taylor approximation over discrete hedging intervals and summing across them gives Sepp’s gross P&amp;L equation, which is the difference between implied variance accrued over each interval and the realized squared return, weighted by cash gamma.</p>
+<p>Essentially, the profitability of the volatility trade depends on whether theta income sufficiently compensates for gamma losses, before accounting for transaction costs.</p>
+</section>
+<section id="frame-4-one-analytical-framework-four-statistical-models" class="level2">
+<h2 class="anchored" data-anchor-id="frame-4-one-analytical-framework-four-statistical-models">Frame 4 — One analytical framework, four statistical models</h2>
+<p><strong>Duration:</strong> 0:55 · <strong>Cumulative target:</strong> 2:50</p>
+<p>Starting from the gross P&amp;L equation, Sepp develops three analytical approximations that characterize the profitability, cost and risk of a delta-hedged position. To understand where these relationships come from, consider a simplified diffusion setting with constant cash gamma <span class="math inline">\(G_t\)</span>. I’m not going into detailed math derivations here but I tried follow Sepp’s paper and most of them are quite</p>
+<p>First, expected gross profit is independent of hedging frequency because the expected squared return over each interval is proportional to its length. Summing over all intervals leaves the expected profit determined by the variance premium over the entire maturity.</p>
+<p>Second, the implicit transaction costs are proportional to the absolute change in the hedge position. Although individual adjustments become smaller as we hedge more frequently, the increasing number of trades causes total expected costs to grow with the square root of N.</p>
+<p>Third, the variance of squared returns is proportional to the squared interval length. This leads to the inverse-N relationship for discretization risk.</p>
+<p>In Sepp’s paper he then generalizes these approximations by incorporating additional jump-related costs and irreducible risk arising from path-dependent gamma, jumps and stochastic volatility. Combining expected net profit with P&amp;L volatility gives the annualized Sharpe ratio, which we maximize over hedging frequency.</p>
+<p><em>adaptive hedging determines when to trade based on market movements, rather than specifying the number of trades in advance. the actual number of adjustments, N, becomes a random variable dependent on the realized price path.</em></p>
+</section>
+<section id="frame-5-optimal-hedging-depends-on-profit-cost-and-risk" class="level2">
+<h2 class="anchored" data-anchor-id="frame-5-optimal-hedging-depends-on-profit-cost-and-risk">Frame 5 — Optimal hedging depends on profit, cost and risk</h2>
+<p><strong>Duration:</strong> 0:50 · <strong>Cumulative target:</strong> 3:40</p>
+<p>I omitted the detailed math here, but to determine the optimal hedging frequency, we need to differentiate the Sharpe ratio with respect to N and set the derivative equal to zero. Define x equals to the square root of N, the stationary condition reduces to a cubic polynomial. Its unique positive root gives the continuous optimal frequency, with N equal to x squared.</p>
+<p>So holding other coefficients fixed, Sepp’s optimum rises with available profit u and falls with trading costs or irreducible risk. In the simplified case with no residual variance f, we obtain a closed-form solution, where half of the available expected profit is spent on rebalancing. To illustrate these relationships across different underlying dynamics, Sepp considers two hypothetical market settings. Case I represents a lower-volatility market with a tighter bid–ask spread, while Case II represents a higher-volatility market with a wider spread. Their relative implied-volatility premiums are ten and twenty percent, respectively.</p>
+</section>
+<section id="frame-6-equal-expected-variance-does-not-imply-equal-sharpe" class="level2">
+<h2 class="anchored" data-anchor-id="frame-6-equal-expected-variance-does-not-imply-equal-sharpe">Frame 6 — Equal expected variance does not imply equal Sharpe</h2>
+<p><strong>Duration:</strong> 1:05 · <strong>Cumulative target:</strong> 4:45</p>
+<p>Sepp introduces four different statistical dynamics to examine how the underlying sources of risk affect the optimal hedging frequency and attainable Sharpe ratio.</p>
+<p>Starting with constant-volatility diffusion as the benchmark, jump diffusion introduces sudden price discontinuities that cannot be eliminated through more frequent delta hedging. Stochastic volatility introduces uncertainty in realized variance itself, while the combined model incorporates both sources of risk.</p>
+<p>Sepp keeps the expected quadratic variance identical across the four models within each market setting. This allows us to assess the effect of different risk dynamics rather than simply different expected variance levels.</p>
+<p>From the table we can see that as we introduce jumps and stochastic volatility, irreducible risk increases, making additional hedge adjustments less effective. Consequently, both the optimal hedging frequency and attainable Sharpe ratio generally decline.</p>
+<p>The key takeaway is that knowing the expected realized variance alone is insufficient to determine the optimal hedging policy. How that variance is generated also matters.</p>
+</section>
+<section id="frame-7-from-a-fixed-time-optimum-to-adaptive-hedging-bands" class="level2">
+<h2 class="anchored" data-anchor-id="frame-7-from-a-fixed-time-optimum-to-adaptive-hedging-bands">Frame 7 — From a fixed-time optimum to adaptive hedging bands</h2>
+<p><strong>Duration:</strong> 0:55 · <strong>Cumulative target:</strong> 5:40</p>
+<p>So far, the optimization assumes fixed-time hedging, where adjustments occur at predetermined intervals regardless of market movements. Sepp introduces price-based and delta-based hedging to examine whether adapting the timing of trades to market conditions can improve risk-adjusted profitability.</p>
+<p>The price-based strategy rebalances when the underlying price moves beyond a specified threshold, while the delta-based strategy rebalances when the required hedge differs sufficiently from the current position. The latter therefore accounts for option gamma and hedge sensitivity.</p>
+<p>Using the expected first-exit time under diffusion, Sepp converts the optimal time-based frequency into a corresponding price band, and then uses representative gamma to approximate the delta band.</p>
+<p>To evaluate these strategies, Sepp simulates 2,000 diffusion paths for each market setting, monitoring the adaptive triggers at 10,000 observation points per year.</p>
+<p>The results show that both adaptive strategies outperform the fixed-time reference in the two cases.</p>
+<p>The key takeaway is that optimizing when to trade, rather than simply how often to trade, can further improve risk-adjusted profitability.</p>
+</section>
+<section id="frame-8-the-framework-also-informs-trade-selection-and-maturity" class="level2">
+<h2 class="anchored" data-anchor-id="frame-8-the-framework-also-informs-trade-selection-and-maturity">Frame 8 — The framework also informs trade selection and maturity</h2>
+<p><strong>Duration:</strong> 0:50 · <strong>Cumulative target:</strong> 6:30</p>
+<p>We can also use the objective in reverse. Beyond determining how often to hedge, Sepp’s framework also addresses whether a volatility trade is worth entering in the first place. By rearranging the Sharpe objective, we can estimate the implied-volatility premium required to compensate for transaction costs and achieve a target Sharpe ratio.</p>
+<p>The left figure shows that under Case II, optimal Sharpe peaks at short maturities, around one to two months, before gradually declining. The right figure shows that optimal rehedging intervals generally increase with maturity, particularly under stochastic volatility.</p>
+<p>Therefore, the framework helps us determine which option maturity to trade, what volatility premium justifies the trade, and how frequently to hedge it.</p>
+</section>
+<section id="frame-9-independent-numerical-illustration-fixed-time-diffusion" class="level2">
+<h2 class="anchored" data-anchor-id="frame-9-independent-numerical-illustration-fixed-time-diffusion">Frame 9 — Independent numerical illustration: fixed-time diffusion</h2>
+<p><strong>Duration:</strong> 0:40 · <strong>Cumulative target:</strong> 7:10</p>
+<p>To independently examine Sepp’s analytical framework, we simulate constant-volatility GBM under both market settings and apply fixed-time Black–Scholes delta hedging, <em>isolating the fundamental trade-off without introducing jumps or stochastic volatility</em></p>
+<p><em>Trade notional Q: The two market settings have different implied volatilities and therefore different option gamma exposures. Trading the same number of options in both cases would result in different initial gamma risk. The purpose is to ensure comparable initial gamma exposure across both market settings and consistency with Sepp’s published numerical results.</em></p>
+<p>You should be familiar with the Gross PnL equation here, which is the loss we studied in our last week coding assginment, before accounting for transaction cost.</p>
+<p>We simulate 20,000 exact GBM paths per case, and compare eight hedging frequencies using common underlying paths. Rather than imposing Sepp’s approximations, we calculate the realized portfolio P&amp;L and transaction costs directly.</p>
+<p>Since the underlying is a martingale and the hedge is predictable, expected stock-trading gains are zero. Therefore, expected gross profit is exactly the difference between the implied-volatility and statistical-volatility option prices, regardless of hedging frequency. This provides an exact theoretical benchmark against which we can evaluate our simulation results.</p>
+</section>
+<section id="frame-10-numerical-evidence-for-the-profitcostrisk-framework" class="level2">
+<h2 class="anchored" data-anchor-id="frame-10-numerical-evidence-for-the-profitcostrisk-framework">Frame 10 — Numerical evidence for the profit–cost–risk framework</h2>
+<p><strong>Duration:</strong> 1:00 · <strong>Cumulative target:</strong> 8:10</p>
+<p><em>Monte Carlo simulation generates 20,000 possible underlying price paths for each market setting. Along each path, we execute the delta-hedging strategy, record the trading gains and transaction costs, and calculate the terminal P&amp;L. Take mean of gross pnl, TC and net. <span class="math inline">\(\widehat{\mathcal S}(N)=\frac{\widehat{\mathbb E}[\Pi_T^n]} {\widehat{\operatorname{SD}}(\Pi_T^n)\sqrt T}.\)</span></em></p>
+<p>Before examining the optimal Sharpe ratio, we first examine the three analytical relationships introduced earlier.</p>
+<p>First, expected gross profit remains relatively stable across frequencies and close to its exact theoretical benchmark of 4.95 in Case I and 30.05 in Case II.</p>
+<p>Second, increasing the number of hedge intervals from 60 to 240 nearly doubles rebalancing costs in both cases, consistent with Sepp’s square-root cost approximation.</p>
+<p>Third, gross P&amp;L volatility decreases with hedging frequency, supporting the predicted reduction in discretization risk, although the precise variance approximation is not exact.</p>
+<p>Notice that at 1,920 intervals, transaction costs consume the entire gross profit in both cases, resulting in negative expected net P&amp;L.</p>
+<p>The numerical results therefore illustrate why neither very infrequent nor excessively frequent hedging is necessarily desirable: more frequent hedging reduces risk but progressively consumes the available profit.</p>
+</section>
+<section id="frame-11-the-competing-effects-generate-an-intermediate-sharpe-maximum" class="level2">
+<h2 class="anchored" data-anchor-id="frame-11-the-competing-effects-generate-an-intermediate-sharpe-maximum">Frame 11 — The competing effects generate an intermediate Sharpe maximum</h2>
+<p><strong>Duration:</strong> 0:45 · <strong>Cumulative target:</strong> 8:55</p>
+<p><em>Reconstructed analytical: The theoretical Sharpe ratio curve calculated using Sepp’s published coefficients u,c,p,f</em> <em>Published Monte Carlo: Sepp’s original simulated Sharpe ratios, obtained from 2,000 diffusion paths</em> <em>Replicated Monte Carlo: simulated Sharpe ratios, calculated from 20,000 GBM paths per market setting using the same model parameters and hedging frequencies as Sepp.</em> <em>Best replicated tested N: The frequency that produces the highest empirical Sharpe ratio among the eight standard grid frequencies.</em></p>
+<p>Combining expected net profit and net P&amp;L volatility gives the Sharpe ratio curves shown here. The green curve reconstructs Sepp’s analytical approximation, the grey markers represent his published Monte Carlo results, and the blue curve represents our independent simulation.</p>
+<p>Both simulations exhibit the same pattern: Sharpe initially increases as hedging risk declines, but eventually falls as transaction costs dominate.</p>
+<p>In Case I, the best grid frequency differs between the two simulations. However, our Sharpe estimates at 240 and 480 intervals are nearly identical, reflecting a relatively flat objective near the maximum. In Case II, both simulations identify 240 as the best grid frequency.</p>
+<p>The numerical experiment therefore reproduces the overall Sharpe profile and supports Sepp’s central economic mechanism. Sepp’s framework successfully identifies a useful intermediate frequency region for balancing risk and profitability.</p>
+</section>
+<section id="frame-12-key-takeaways-how-should-we-hedge" class="level2">
+<h2 class="anchored" data-anchor-id="frame-12-key-takeaways-how-should-we-hedge">Frame 12 — Key takeaways: how should we hedge?</h2>
+<p><strong>Duration:</strong> 0:40 · <strong>Cumulative target:</strong> 9:35</p>
+<p>In conclusion, Sepp’s framework tells us to hedge more when available expected profit supports extra trading, but less when costs or irreducible risk are higher. Under his calibrations, jumps and stochastic volatility reduce the preferred frequency and attainable Sharpe.</p>
+<p>Adaptive rules can improve on the fixed-time reference; the framework also informs entry premiums and maturity.</p>
+<p>Our independent GBM experiment supports the underlying mechanism: stable expected gross profit, square-root cost growth and declining hedging risk produce an intermediate Sharpe maximum.</p>
+<p>Ultimately, there is no universally optimal hedging frequency or rebalancing rule. The preferred policy depends on the underlying dynamics, available volatility premium and transaction costs.</p>
+</section>
+<section id="backup-a-gross-expectation-and-optimal-frequency" class="level2">
+<h2 class="anchored" data-anchor-id="backup-a-gross-expectation-and-optimal-frequency">Backup A | Gross expectation and optimal frequency</h2>
+<p>The exact accounting identity and martingale property remove expected trading gains. Separately, the cubic is obtained by differentiating Sepp’s approximate Sharpe objective after substituting x = square root of N; integer feasibility must be checked.</p>
+</section>
+<section id="backup-b-published-and-replicated-benchmarks" class="level2">
+<h2 class="anchored" data-anchor-id="backup-b-published-and-replicated-benchmarks">Backup B | Published and replicated benchmarks</h2>
+<p>Use this table to distinguish the continuous analytical maximizer, published Monte Carlo grid maximum and replicated grid maximum.</p>
+</section>
+<section id="backup-c-expected-profit-and-costs" class="level2">
+<h2 class="anchored" data-anchor-id="backup-c-expected-profit-and-costs">Backup C | Expected profit and costs</h2>
+<p>The exact theoretical gross expectation is 30.0532; the simulated gross mean remains close. Rebalancing costs increase roughly as square root of frequency. Total costs include entry.</p>
+</section>
+<section id="backup-d-why-analytical-risk-can-differ-from-net-risk" class="level2">
+<h2 class="anchored" data-anchor-id="backup-d-why-analytical-risk-can-differ-from-net-risk">Backup D | Why analytical risk can differ from net risk</h2>
+<p>At high hedge frequency Sepp’s variance approximation ignores random costs. The reported analytical standard deviation in Case II is 9.95, similar to our gross standard deviation, but the net standard deviation is much lower. The exact variance decomposition quantifies the difference: the positive covariance offsets more than the cost variance itself. This is consistent with profitable paths also incurring high trading costs. The result helps explain the discrepancy in both Sepp’s and our simulations; it does not identify every error in the analytical approximation. At this frequency, expected net profit is negative, so smaller net variance does not imply an attractive trade.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

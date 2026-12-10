@@ -92,39 +92,70 @@ The key takeaway is that optimizing when to trade, rather than simply how often 
 
 We can also use the objective in reverse. Beyond determining how often to hedge, Sepp's framework also addresses whether a volatility trade is worth entering in the first place. By rearranging the Sharpe objective, we can estimate the implied-volatility premium required to compensate for transaction costs and achieve a target Sharpe ratio.
 
-Sepp also examines how option maturity affects profitability. Under the Case II parameters, the optimal Sharpe peaks around one to two months, while longer maturities generally favour longer rehedging intervals, particularly under stochastic volatility.
+The left figure shows that under Case II, optimal Sharpe peaks at short maturities, around one to two months, before gradually declining. The right figure shows that optimal rehedging intervals generally increase with maturity, particularly under stochastic volatility.
 
-Finally, jumps and stochastic volatility can introduce downside asymmetry that the Sharpe ratio alone does not capture. So the framework informs not only hedge frequency, but also trade selection, option maturity and risk assessment.
+Therefore, the framework helps us determine which option maturity to trade, what volatility premium justifies the trade, and how frequently to hedge it.
 
 ## Frame 9 — Independent numerical illustration: fixed-time diffusion
 
 **Duration:** 0:40 · **Cumulative target:** 7:10
 
-We now examine both previously introduced cases under constant-volatility GBM and fixed-time hedging. Twenty thousand exact paths per case are shared across eight standard frequencies; the published analytical frequencies are evaluated separately. We use exact portfolio accounting and reconstruct the analytical curves from published coefficients, rather than fitting them to simulation. Because the stock is a martingale and the hedge is bounded and predictable, expected stock-trading gains vanish. The gross mean equals the difference between the two option premiums, scaled by the trade notional for the results.
+To independently examine Sepp's analytical framework, we simulate constant-volatility GBM under both market settings and apply fixed-time Black–Scholes delta hedging, *isolating the fundamental trade-off without introducing jumps or stochastic volatility* 
+
+*Trade notional Q: The two market settings have different implied volatilities and therefore different option gamma exposures. Trading the same number of options in both cases would result in different initial gamma risk. The purpose is to ensure comparable initial gamma exposure across both market settings and consistency with Sepp's published numerical results.*
+
+You should be familiar with the Gross PnL equation here, which is the loss we studied in our last week coding assginment, before accounting for transaction cost.
+
+We simulate 20,000 exact GBM paths per case, and compare eight hedging frequencies using common underlying paths. Rather than imposing Sepp's approximations, we calculate the realized portfolio P&L and transaction costs directly.
+
+Since the underlying is a martingale and the hedge is predictable, expected stock-trading gains are zero. Therefore, expected gross profit is exactly the difference between the implied-volatility and statistical-volatility option prices, regardless of hedging frequency. This provides an exact theoretical benchmark against which we can evaluate our simulation results.
 
 ## Frame 10 — Numerical evidence for the profit--cost--risk framework
 
 **Duration:** 1:00 · **Cumulative target:** 8:10
 
-The independent results support the same economic mechanism in both settings. First, gross mean remains close to its exact theoretical value of 4.95 in Case I and 30.05 in Case II. Second, increasing the number of hedge intervals from 60 to 240 nearly doubles subsequent rebalancing costs in both cases: the multipliers are 1.975 and 1.968, close to the theoretical two. Third, gross P&L volatility decreases as hedging becomes more frequent, consistent with lower discretization risk; this does not establish the exact variance functional form. Net standard deviation is the risk measure used for simulated Sharpe. At the highest frequency, both cases have negative expected net profit. These are the competing effects that determine the optimal frequency.
+*Monte Carlo simulation generates 20,000 possible underlying price paths for each market setting. Along each path, we execute the delta-hedging strategy, record the trading gains and transaction costs, and calculate the terminal P&L. Take mean of gross pnl, TC and net. $\widehat{\mathcal S}(N)=\frac{\widehat{\mathbb E}[\Pi_T^n]} {\widehat{\operatorname{SD}}(\Pi_T^n)\sqrt T}.$*
+
+Before examining the optimal Sharpe ratio, we first examine the three analytical relationships introduced earlier.
+
+First, expected gross profit remains relatively stable across frequencies and close to its exact theoretical benchmark of 4.95 in Case I and 30.05 in Case II. 
+
+Second, increasing the number of hedge intervals from 60 to 240 nearly doubles rebalancing costs in both cases, consistent with Sepp's square-root cost approximation.
+
+Third, gross P&L volatility decreases with hedging frequency, supporting the predicted reduction in discretization risk, although the precise variance approximation is not exact.
+
+Notice that at 1,920 intervals, transaction costs consume the entire gross profit in both cases, resulting in negative expected net P&L.
+
+The numerical results therefore illustrate why neither very infrequent nor excessively frequent hedging is necessarily desirable: more frequent hedging reduces risk but progressively consumes the available profit.
 
 ## Frame 11 — The competing effects generate an intermediate Sharpe maximum
 
 **Duration:** 0:45 · **Cumulative target:** 8:55
 
-Combining expected net profit with P&L volatility produces these Sharpe ratio curves.
+*Reconstructed analytical: The theoretical Sharpe ratio curve calculated using Sepp's published coefficients u,c,p,f*
+*Published Monte Carlo: Sepp's original simulated Sharpe ratios, obtained from 2,000 diffusion paths*
+*Replicated Monte Carlo: simulated Sharpe ratios, calculated from 20,000 GBM paths per market setting using the same model parameters and hedging frequencies as Sepp.*
+*Best replicated tested N: The frequency that produces the highest empirical Sharpe ratio among the eight standard grid frequencies.*
 
-At low frequencies, the additional risk reduction from more frequent hedging outweighs the additional costs. At high frequencies, trading costs dominate, and Sharpe declines.
+Combining expected net profit and net P&L volatility gives the Sharpe ratio curves shown here. The green curve reconstructs Sepp's analytical approximation, the grey markers represent his published Monte Carlo results, and the blue curve represents our independent simulation.
 
-The independent Monte Carlo results closely reproduce Sepp's published findings in both market settings. The analytical approximation identifies a useful intermediate frequency region, although its optimum does not necessarily coincide with the best simulated grid point. Case I's estimates at 240 and 480 are nearly tied.
+Both simulations exhibit the same pattern: Sharpe initially increases as hedging risk declines, but eventually falls as transaction costs dominate.
 
-The numerical experiment therefore supports the central economic mechanism of Sepp's framework.
+In Case I, the best grid frequency differs between the two simulations. However, our Sharpe estimates at 240 and 480 intervals are nearly identical, reflecting a relatively flat objective near the maximum. In Case II, both simulations identify 240 as the best grid frequency.
+
+The numerical experiment therefore reproduces the overall Sharpe profile and supports Sepp's central economic mechanism. Sepp's framework successfully identifies a useful intermediate frequency region for balancing risk and profitability.
 
 ## Frame 12 — Key takeaways: how should we hedge?
 
 **Duration:** 0:40 · **Cumulative target:** 9:35
 
-Sepp's framework tells us to hedge more when available expected profit supports extra trading, but less when costs or irreducible risk are higher. Under his calibrations, jumps and stochastic volatility reduce the preferred frequency and attainable Sharpe. Adaptive rules can improve on the fixed-time reference; the framework also informs entry premiums and maturity. Our own fixed-time GBM results support stable gross means, square-root cost scaling and declining gross risk. Case I's 240 and 480 intervals are nearly tied; Case II peaks at 240 on our grid. These are conditional results, not universal trading prescriptions.
+In conclusion, Sepp's framework tells us to hedge more when available expected profit supports extra trading, but less when costs or irreducible risk are higher. Under his calibrations, jumps and stochastic volatility reduce the preferred frequency and attainable Sharpe. 
+
+Adaptive rules can improve on the fixed-time reference; the framework also informs entry premiums and maturity. 
+
+Our independent GBM experiment supports the underlying mechanism: stable expected gross profit, square-root cost growth and declining hedging risk produce an intermediate Sharpe maximum.
+
+Ultimately, there is no universally optimal hedging frequency or rebalancing rule. The preferred policy depends on the underlying dynamics, available volatility premium and transaction costs.
 
 ## Backup A | Gross expectation and optimal frequency
 
