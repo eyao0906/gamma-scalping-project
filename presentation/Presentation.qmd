@@ -2,7 +2,7 @@
 title: "Optimal Delta-Hedging Frequency under Transaction Costs"
 subtitle: "Insights from Sepp (2013) and a diffusion-based numerical illustration"
 author: "Ethan Yao"
-institute: "ACTSC 972 · University of Waterloo · Fall 2026"
+institute: "ACTSC 972"
 format:
   beamer:
     aspectratio: 169
@@ -577,6 +577,7 @@ Sepp's framework tells us to hedge more when available expected profit supports 
 
 ## Backup A | Gross expectation and optimal frequency
 
+\footnotesize
 $$
 \Pi_T^g=C_0(\sigma_i)-(S_T-K)^+
 +\sum_{j=0}^{N-1}\Delta_j(S_{j+1}-S_j).
@@ -590,7 +591,7 @@ $$
 $$
 
 $$
-\boxed{\mathbb E[\Pi_T^g]=C_0(\sigma_i)-C_0(\sigma_r)}
+\mathbb E[\Pi_T^g]=C_0(\sigma_i)-C_0(\sigma_r)
 $$
 
 For the analytical objective, set $x=\sqrt N$. Its stationary condition is
